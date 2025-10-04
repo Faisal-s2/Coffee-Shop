@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coffee Family Vibes Ultra</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+    --coffee-dark: #6F4E37;
+    --coffee-light: #A67B5B;
+    --creamy: #ECB176;
+    --beige: #FED8B1;
+    --shadow: rgba(0,0,0,0.2);
+}
+
+/* Reset */
+*{box-sizing:border-box; margin:0; padding:0;}
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--beige);
+    color: var(--coffee-dark);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background particles */
+body::before{
+    content:'';
+    position:absolute;
+    top:0; left:0; width:100%; height:100%;
+    background-image: radial-gradient(var(--creamy) 2px, transparent 2px);
+    background-size: 50px 50px;
+    opacity:0.05;
+    z-index:0;
+}
+
+/* Hero */
+header{
+    position: relative;
+    height: 80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color: var(--beige);
+    text-align:center;
+    background: linear-gradient(135deg, rgba(111,78,55,0.85), rgba(236,177,118,0.85)), url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    overflow:hidden;
+}
+header h1{
+    font-size:4em;
+    font-weight:700;
+    font-family:'Dancing Script', cursive;
+    margin-bottom:20px;
+    text-shadow: 3px 3px 15px var(--coffee-dark);
+    opacity:0; transform:translateY(30px);
+    animation: fadeInUp 1s ease forwards;
+}
+header p{
+    font-size:1.4em;
+    max-width:700px;
+    opacity:0; transform:translateY(30px);
+    animation: fadeInUp 1.5s ease forwards;
+}
+@keyframes fadeInUp{
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Navigation */
+nav{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    padding:20px 0;
+    background-color: var(--creamy);
+    font-weight:600;
+    position:relative;
+    z-index:1;
+}
+nav a{
+    color: var(--coffee-dark);
+    text-decoration:none;
+    position:relative;
+    padding:5px 0;
+}
+nav a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:3px;
+    background: var(--coffee-dark);
+    bottom:0;
+    left:0;
+    transition:0.3s;
+}
+nav a:hover::after{width:100%;}
+
+/* Products */
+.products{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:40px;
+    padding:80px 20px;
+}
+.product{
+    background-color: var(--beige);
+    width:280px;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 15px 25px var(--shadow);
+    transition: transform 0.4s, box-shadow 0.4s;
+    opacity:0;
+    transform: scale(0.8);
+}
+.product.show{
+    opacity:1;
+    transform: scale(1);
+    transition: all 0.6s ease;
+}
+.product:hover{
+    transform: translateY(-10px) scale(1.05);
+    box-shadow:0 25px 35px var(--shadow);
+}
+.product img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+.product-content{
+    padding:20px;
+    text-align:center;
+}
+.product-content h3{
+    margin-bottom:10px;
+    font-size:1.6em;
+    font-family:'Dancing Script', cursive;
+}
+.product-content p{
+    font-size:1em;
+    margin-bottom:15px;
+    color: var(--coffee-dark);
+}
+.product-content button{
+    background: linear-gradient(135deg, var(--coffee-light), var(--creamy));
+    color: var(--beige);
+    border:none;
+    padding:12px 25px;
+    border-radius:15px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+    box-shadow:0 5px 15px var(--shadow);
+    position:relative;
+    overflow:hidden;
+}
+.product-content button:hover{
+    background: linear-gradient(135deg, var(--coffee-dark), var(--coffee-light));
+    color: var(--beige);
+    transform: scale(1.05);
+}
+
+/* Bubble effect for buttons */
+@keyframes bubble{
+    0%{opacity:1; transform: translateY(0) scale(1);}
+    100%{opacity:0; transform: translateY(-30px) scale(0.5);}
+}
+.bubble{
+    position:absolute;
+    width:8px; height:8px;
+    background: var(--creamy);
+    border-radius:50%;
+    pointer-events:none;
+    animation: bubble 0.8s ease-out forwards;
+}
+
+/* Sections */
+.about, .reviews, .newsletter{
+    padding:80px 20px;
+    text-align:center;
+}
+.about h2, .reviews h2, .newsletter h2{
+    font-size:2.8em;
+    margin-bottom:25px;
+    font-family:'Dancing Script', cursive;
+}
+.about p{
+    max-width:750px;
+    margin:0 auto;
+    font-size:1.1em;
+    line-height:1.6;
+    color: var(--coffee-dark);
+}
+.reviews-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    margin-top:40px;
+}
+.review{
+    background: var(--creamy);
+    padding:25px;
+    border-radius:20px;
+    width:260px;
+    font-size:0.95em;
+    color: var(--coffee-dark);
+    box-shadow:0 8px 20px var(--shadow);
+    transition: transform 0.3s;
+}
+.review:hover{transform: scale(1.03);}
+.newsletter input[type="email"]{
+    padding:15px 20px;
+    width:270px;
+    border-radius:12px;
+    border:1px solid var(--coffee-light);
+    margin-right:10px;
+    font-size:1em;
+}
+.newsletter button{
+    padding:15px 25px;
+    background: var(--coffee-light);
+    color: var(--beige);
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:1em;
+    font-weight:600;
+}
+.newsletter button:hover{
+    background: var(--coffee-dark);
+    color: var(--beige);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer{
+    background: var(--coffee-dark);
+    color: var(--beige);
+    text-align:center;
+    padding:50px 0;
+    font-size:1.1em;
+}
+
+/* Floating coffee beans */
+@keyframes floatBeans{
+    0%{transform: translateY(0) rotate(0deg);}
+    50%{transform: translateY(-20px) rotate(180deg);}
+    100%{transform: translateY(0) rotate(360deg);}
+}
+.bean{
+    position:absolute;
+    width:10px; height:15px;
+    background: var(--coffee-dark);
+    border-radius:50% / 50%;
+    opacity:0.6;
+    animation: floatBeans 6s linear infinite;
+}
+
+/* Coffee steam */
+.steam{
+    position:absolute;
+    width:6px; height:20px;
+    background: rgba(255,255,255,0.5);
+    border-radius:50%;
+    filter: blur(2px);
+    animation: steamRise 3s linear infinite;
+}
+@keyframes steamRise{
+    0%{transform: translateY(0) scaleX(0.6);}
+    50%{transform: translateY(-30px) scaleX(1);}
+    100%{transform: translateY(-60px) scaleX(0.6);}
+}
+
+@media (max-width:768px){
+    .products, .reviews-container{flex-direction:column; align-items:center;}
+    .newsletter input[type="email"]{width:70%; margin-bottom:10px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Coffee Family Vibes</h1>
+    <p>Warmth in every sip, memories in every cup. Brew happiness at home like family gatherings.</p>
+</header>
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#">Products</a>
+    <a href="#">About</a>
+    <a href="#">Reviews</a>
+    <a href="#">Subscribe</a>
+</nav>
+
+<section class="products">
+    <div class="product" data-name="Arabica Coffee" data-price="15">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=400&q=80" alt="Arabica Coffee">
+        <div class="product-content">
+            <h3>Arabica Coffee</h3>
+            <p>Rich aroma and smooth taste for your morning ritual.</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+    <div class="product" data-name="Mocha Coffee" data-price="18">
+       <img src="https://images.unsplash.com/photo-1601050690104-51c75d6f403f?auto=format&fit=crop&w=400&q=80" alt="Mocha Coffee">
+        <div class="product-content">
+            <h3>Mocha Coffee</h3>
+            <p>A delicious chocolate-coffee fusion, perfect for cozy days.</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+    <div class="product" data-name="Latte" data-price="12">
+        <img src="https://images.unsplash.com/photo-1528825871115-3581a5387919?auto=format&fit=crop&w=400&q=80" alt="Latte Coffee">
+        <div class="product-content">
+            <h3>Latte</h3>
+            <p>Classic espresso with creamy froth, cafe-quality at home.</p>
+            <button>Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<section class="about">
+    <h2>About Us</h2>
+    <p>We bring the warmth of family gatherings into every cup. Carefully sourced beans, freshly roasted, delivering comfort and joy in every sip.</p>
+</section>
+
+<section class="reviews">
+    <h2>Customer Reviews</h2>
+    <div class="reviews-container">
+        <div class="review">"Arabica Coffee is heavenly! Feels like home in a cup." - Mia R.</div>
+        <div class="review">"Mocha Coffee reminds me of cozy family evenings. Love it!" - Liam K.</div>
+        <div class="review">"Latte is perfect. Smooth, comforting, and warm." - Zoe P.</div>
+    </div>
+</section>
+
+<section class="newsletter">
+    <h2>Join Our Coffee Club</h2>
+    <p>Receive exclusive blends and warm offers straight to your inbox.</p>
+    <form>
+        <input type="email" placeholder="Enter your email" required>
+        <button type="submit">Subscribe</button>
+    </form>
+</section>
+
+<footer>
+  &copy; 2025 Coffee Family Vibes. All Rights Reserved.
+  <p style="margin-top:15px; font-family: 'Scheherazade', serif; font-size:1.2em; color:#FED8B1;">
+    ✨ صنع وقدم بحب ✨
+  </p>
+</footer>
+
+<!-- إضافة خط عربي من Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Scheherazade&display=swap" rel="stylesheet">
+
+<script>
+// Product bubble effect
+document.querySelectorAll('.product-content button').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+        const bubble = document.createElement('div');
+        bubble.className='bubble';
+        bubble.style.left = (e.offsetX -4) + 'px';
+        bubble.style.top = (e.offsetY -4) + 'px';
+        btn.appendChild(bubble);
+        setTimeout(()=>bubble.remove(),800);
+    });
+});
+
+// Scroll animation for products
+const products=document.querySelectorAll('.product');
+window.addEventListener('scroll',()=>{
+    const trigger=window.innerHeight*0.85;
+    products.forEach(p=>{
+        const top=p.getBoundingClientRect().top;
+        if(top<trigger){p.classList.add('show');}
+    });
+});
+
+// Floating beans
+for(let i=0;i<20;i++){
+    const bean=document.createElement('div');
+    bean.className='bean';
+    bean.style.left=Math.random()*100+'%';
+    bean.style.top=Math.random()*100+'%';
+    bean.style.animationDuration=(5+Math.random()*5)+'s';
+    document.body.appendChild(bean);
+}
+
+// Hero steam
+const hero=document.querySelector('header');
+for(let i=0;i<10;i++){
+    const s=document.createElement('div');
+    s.className='steam';
+    s.style.left=(40+Math.random()*20)+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    hero.appendChild(s);
+}
+</script>
+
+</body>
+</html>
